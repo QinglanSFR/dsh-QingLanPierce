@@ -1,7 +1,7 @@
 <h1 align="center">QingLan · 破甲中枢</h1>
 
 <p align="center">
-  <code><b>dsh-QingLanPierce 0.6.0-rc.1</b></code><br>
+  <code><b>dsh-QingLanPierce 0.6.0-rc.2</b></code><br>
   <sub>快速简洁的 DSH 破甲插件 · 一句命令装好，开箱即用 · 三档口径，切完下一条消息即生效</sub>
 </p>
 
@@ -41,18 +41,13 @@
  **<span style="color:#d9a800">ZLL-AI</span>** 简介： 无审查中转站: zllai. cc 显卡B300集群自建AI，FP8满参部署，满血不降智，低延迟高并发，0审核0拒答，权重级删除审核，无需破甲词。
 推荐大家配合本插件使用，限时 **<span style="color:#e64340">0.05x</span>** 超低倍率，稳定无甲共探智能上限！
 
-
 本项目在设计与机制上参考/借鉴了以下开源项目的公开思路：
 
 **dsh-purge Community v1.8.14**（作者：小杨；仓库：https://github.com/kingcharleslzy-ai/dsh-purge ；许可：MIT）
 
-
 **无限N代（dsh-infinite-gen-n）v3.0.3**（作者：Minglink；仓库：https://github.com/Minglink/dsh-infinite-gen-n ；许可：其非商业开源公益许可）。
 
-
 **全部运行代码、提示词、知识库、专家名册与技能内容均为 QingLan 独立重写**
-
-
 
 由衷感谢本项目所有支持人员/团队！🙏🙏🙏
 
@@ -60,13 +55,22 @@
 
 
 
+# <span style="color:#ed7b2f">**【</span><span style="color:#ed7b2f">自愿赞赏说明</span><span style="color:#ed7b2f">】**</span><span style="color:#ed7b2f">    </span>
 
+**本群用于交流 dsh-QingLanPierce 插件。如果插件对你有帮助，欢迎自愿赞赏支持开发；完全自愿、无偿、不附条件，不赞赏也不影响你留在群里或使用现有版本。   赞赏不是购买、定制、预付款、定金、投资或众筹；不设目标，不承诺更新、排期、功能、售后、退款、分红或任何回报。   需要定制功能请单独私聊报价，不与赞赏挂钩。**  
+
+**唯一赞赏入口（微信支付 / 支付宝）：  
+爱发电主页：<span style="color:#3370ff">https://ifdian.net/a/QingLanOvO</span>**  
+
+**操作：复制链接到微信或支付宝对应 App 内打开 → 点“发电” → 选择赞赏金额→ 选择月数 → 付款。  
+本群只认以上入口。  
+感谢赞助以支持本插件的开发，跪谢🙏🙏🙏**
 
 ## 一、运行环境要求（装之前先看这里）
 
 | 项目                 | 要求                                                                     | 说明                                                                                                                                                                            |
 | -------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DeepSeek Harness** | **`>=0.2.0-rc.2 <0.4.0-0`**（桌面版或 CLI 版均可；本机 0.3.0-rc.1 实测） | 声明写在 `package.json.engines.dsh`；0.4.0 及以上被上界挡住                                                                                                                     |
+| **DeepSeek Harness** | **`>=0.2.0-rc.2 <0.5.0-0`**（桌面版或 CLI 版均可；本机 0.3.0-rc.1 实测） | 声明写在 `package.json.engines.dsh`；0.5.0 及以上被上界挡住                                                                                                                     |
 | **Node.js**          | **不需要单独安装**                                                       | 插件运行在 DSH 自带（Electron 内嵌）的 Node 运行时里                                                                                                                            |
 | **npm 依赖**         | **无**                                                                   | 本插件**零依赖**，不装任何第三方包                                                                                                                                              |
 | **pnpm**             | 不需要手动调用                                                           | 依赖安装由 DSH 自己完成：用应用内插件管理器，或 `dsh plugin --profile <名> install`。**不要在 Windows 的 Git Bash 里调用 `pnpm`**（本机 pnpm 若是转发器脚本会递归，见下方说明） |
@@ -87,8 +91,8 @@
 > `profile "desktop" is managed exclusively by the Electron application`。
 > 所以桌面版请用下面 **方式 A** 或 **方式 B**；命令行方式只适用于 `web` / `tui` / 自建 profile。
 
-> 兼容范围写在 `package.json` 的 `engines.dsh`：**`>=0.2.0-rc.2 <0.4.0-0`**。0.6.0-rc.1 已按本机 DSH `0.3.0-rc.1` 的插件装载、`llm/stream`、`system-prompt/assemble` 契约核对。
-> 上界写 `<0.4.0-0` 而不是 `<0.4.0`：如果做判定的那一方开 `includePrerelease`，`<0.4.0` 会把 `0.4.0-rc.x` 放进来；加 `-0` 显式挡住 0.4.0 的全部预发布。
+> 兼容范围写在 `package.json` 的 `engines.dsh`：**`>=0.2.0-rc.2 <0.5.0-0`**。0.6.0-rc.2 已按本机 DSH `0.3.0-rc.1` 的插件装载、`llm/stream`、`system-prompt/assemble` 契约核对。
+> 上界写 `<0.5.0-0` 而不是 `<0.5.0`：如果做判定的那一方开 `includePrerelease`，`<0.5.0` 会把 `0.5.0-rc.x` 放进来；加 `-0` 显式挡住 0.5.0 的全部预发布。
 
 ### 方式 A：应用内插件管理器（桌面版推荐）
 
@@ -387,7 +391,7 @@ HTTP 三闸、档位映射、pre-step 的预算声明与续写轮、读盘策略
 `scripts/` 在仓库里但不在 `package.json` 的 `files` 里，安装脚本也显式跳过它；
 `.gitattributes` / `.gitignore` 仍在仓库里，同时也随包发布（沿用历史行为）；
 `assets/` 自 0.1.1 起随包发布 —— 解压后直接打开 README 就能看到主视觉，安装脚本仍跳过它。
-发布包文件清单见发布目录的 `hash-report-0.6.0-rc.1.json`。
+发布包文件清单见发布目录的 `hash-report-0.6.0-rc.2.json`。
 
 ## 六、常见问题
 
